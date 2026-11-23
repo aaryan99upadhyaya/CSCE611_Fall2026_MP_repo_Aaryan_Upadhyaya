@@ -19,7 +19,7 @@
 
 /* -- COMMENT/UNCOMMENT THE FOLLOWING LINE TO EXCLUDE/INCLUDE SCHEDULER CODE */
 
-#define _USES_SCHEDULER_
+//#define _USES_SCHEDULER_
 /* This macro is defined when we want to force the code below to use
    a scheduler.
    Otherwise, no scheduler is used, and the threads pass control to each
@@ -201,14 +201,26 @@ void fun4()
 {
 	Console::puts("THREAD: "); Console::puti(Thread::CurrentThread()->ThreadId()); Console::puts("\n");
 
+	Console::puts("FUN 4 INVOKED!\n");
+
+	#ifdef _USES_SCHEDULER_
 	unsigned char buf[DISK_BLOCK_SIZE];
 	int  read_block = 0;
 	int  write_block = 9;
+	#endif
 
 	for (int j = 0;; j++) {
 
 		Console::puts("FUN 4 IN ITERATION["); Console::puti(j); Console::puts("]\n");
 
+		#ifndef _USES_SCHEDULER_
+		Console::puts("FUN 4 IN BURST["); Console::puti(j); Console::puts("]\n");
+
+		for (int i = 0; i < 10; i++) {
+			Console::puts("FUN 4: TICK ["); Console::puti(i); Console::puts("]\n");
+		}
+
+		#else
 		/* -- Read */
 		Console::puts("Fun4 reading Block "); Console::puti(read_block); Console::puts(" from disk...\n");
 		System::DISK->read(read_block, buf);
@@ -226,9 +238,10 @@ void fun4()
 		/* -- Move to next block */
 		write_block = read_block;
 		read_block = (read_block + 1) % 10;
+		#endif
 
 		/* -- Give up the CPU */
-		pass_on_CPU(thread3);
+		pass_on_CPU(thread1);
 	}
 }
 

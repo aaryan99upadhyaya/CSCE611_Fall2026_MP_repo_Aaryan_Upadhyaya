@@ -43,6 +43,10 @@
 
 MemPool* System::MEMORY_POOL = nullptr;
 
+#ifndef _USES_SCHEDULER_
 SimpleDisk* System::DISK = nullptr;
+#else
+NonBlockingDisk* System::DISK = nullptr;
+#endif
 
 Scheduler* System::SCHEDULER = nullptr;
