@@ -47,10 +47,7 @@ int Inode::read_inodes() {
         return -1; // not mounted
     }
     fs->disk->read(INODE_LIST_BLOCK, (unsigned char *) fs->inodes);
-    //if (status != 0) {
-    //    Console::puts("ERR : Failed to read inode list block\n");
-    //    return -1;
-    //}
+ 
     return 0;
 
 }
@@ -69,10 +66,7 @@ int Inode::write_inodes() {
     }
 
     fs->disk->write(INODE_LIST_BLOCK, (unsigned char *) fs->inodes);
-    //if (status != 0) {
-    //    Console::puts("ERR : Failed to write inode list block\n");
-    //    return -1;
-    //}
+
     return 0;
 
 }

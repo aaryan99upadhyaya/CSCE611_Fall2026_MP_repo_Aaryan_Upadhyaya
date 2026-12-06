@@ -55,3 +55,34 @@ Tests done:
 - Pre-emption by a timer
 - Cleaning terminating functions
 - Round-robin scheduling through pre-emption
+
+## MP6 - Primitive Disk Device Driver
+
+Files changed :
+- scheduler.H
+- scheduler.C
+- threads.H
+- threads.C
+- nonblocking disk.H
+- nonblocking disk.C
+- makefile - added command-line options to enable different tests.
+- kernel.C - updated a thread function to do reads and writes.
+
+Tests done:
+- Non-blocking disk driver with 1 thread
+- Multiple threads accesing the disk - no race conditions
+
+## MP7 - Vanilla File System
+
+Files changed :
+- file.H
+- file.C
+- file system.H
+- file system.H
+- utils.H - enable printing of negative integers for debugging.
+- utils.C
+- kernel.C - added lare file tests and a macro to run them.
+
+Tests done:
+- Reading and Writing small files that fit in a disk block
+- Large file test - span multiple disk blocks

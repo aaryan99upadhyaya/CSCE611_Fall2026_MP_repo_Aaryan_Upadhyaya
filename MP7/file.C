@@ -139,6 +139,7 @@ int File::Write(unsigned int _n, char *_buf) { // my implementation appends to t
             }
             // update the index list on disk for this inode
             fs->disk->write(inode->index_block, (unsigned char *) inode->index_list);
+            Console::puts("Written to disk block: "); Console::puti(inode->index_list[curr_block]); Console::puts("\n");
         }
 
     } while (_n-- > 0);
