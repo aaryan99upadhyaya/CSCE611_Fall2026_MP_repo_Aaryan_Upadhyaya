@@ -131,32 +131,19 @@ int File::Write(unsigned int _n, char *_buf) { // my implementation appends to t
             fs->disk->write(inode->index_list[curr_block], block_cache);
             current_position = 0; // reset to the start of next block
             curr_block++; // move to the next block
-            if(curr_block == inode->n_file_blocks) { // check if we're extending or overwriting
-                inode->n_file_blocks++;
-                inode->index_list[curr_block] = fs->GetFreeBlock(); // allocate new block on disk
-                if(inode->index_list[curr_block] == -1) {
-                    Console::puts("FILE WRITE ERR : Failed to allocate new disk block, aborting.. \n");
-                    return -1;
-                }
-                // update the index list on disk for this inode
-                fs->disk->write(inode->index_block, (unsigned char *) inode->index_list);
-            } else {
-                // overwriting an existing block, no need to allocate a new block
-                fs->disk->read(inode->index_list[curr_block], block_cache); // read next block from the disk
+            inode->n_file_blocks++;
+            inode->index_list[curr_block] = fs->GetFreeBlock(); // allocate new block on disk
+            if(inode->index_list[curr_block] == -1) {
+                Console::puts("FILE WRITE ERR : Failed to allocate new disk block, aborting.. \n");
+                return -1;
             }
-
+            // update the index list on disk for this inode
+            fs->disk->write(inode->index_block, (unsigned char *) inode->index_list);
         }
 
     } while (_n-- > 0);
 
-    // check if there was an overwrite and the number of blocks should be reduced
-    if(curr_block < inode->n_file_blocks-1) {
-        // set the unused blocks free
-        for(int i = curr_block+1; i < inode->n_file_blocks; i++) {
-            fs->SetBlockFree(inode->index_list[i]);
-        }
-        inode->n_file_blocks = curr_block+1;
-    }
+    // since we always start the write from the end of the last block, there is no overwrite
     Inode::write_inodes();
 
     return count_char;
